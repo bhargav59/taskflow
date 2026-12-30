@@ -1,0 +1,21 @@
+# build output
+target/
+*.log
+*.class
+*.jar
+!/.mvn/wrapper/maven-wrapper.jar
+
+# tooling
+.idea/
+*.iml
+.vscode/
+
+# dependencies / env
+.venv/
+venv/
+.env
+.env.*
+
+# OS junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .form-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 6px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .habit-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        
+        .habit-item:hover {
+            transform: translateX(4px);
+        }
+        
+        .habit-info {
+            flex: 1;
+        }
+        
+        .habit-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        
+        .habit-desc {
+            font-size: 0.875rem;
+            color: #777;
+            margin-bottom: 8px;
+        }
+        
+        .habit-stats {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .stat-badge {
+            background: #f0f0f0;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        
+        .stat-badge.fire {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .stat-badge.trophy {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .habit-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .btn-check {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 3px solid #e5e7eb;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .btn-check:hover {
+            border-color: #667eea;
+            background: #f5f3ff;
+        }
+        
+        .btn-check.completed {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+        }
+        
+        .btn-check svg {
+            width: 24px;
+            height: 24px;
+            stroke: #e5e7eb;
+            transition: stroke 0.2s;
+        }
+        
+        .btn-check.completed svg {
+            stroke: white;
+        }
+        
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        
+        .btn-delete:hover {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #777;
+        }
+        
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            stroke: #ccc;
+        }
+        
+        .date-display {
+            text-align: center;
+            color: white;
+            margin-bottom: 24px;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Habit Tracker</h1>
+            <p>Build better habits, one day at a time</p>
+        </div>
+        
+        <div class="date-display" th:text="${today}">2024-01-01</div>
+        
+        <div class="card">
+            <h2 class="form-title">Add New Habit</h2>
+            <form th:action="@{/habits}" method="post">
+                <div class="form-group">
+                    <label>Habit Name</label>
+                    <input type="text" name="name" placeholder="e.g., Exercise, Read, Meditate" required>
+                </div>
+                <div class="form-group">
+                    <label>Description (optional)</label>
+                    <input type="text" name="description" placeholder="Brief description">
+                </div>
+                <button type="submit" class="btn btn-primary">Create Habit</button>
+            </form>
+        </div>
+        
+        <div th:if="${#lists.isEmpty(habits)}" class="card">
+            <div class="empty-state">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                </svg>
+                <p>No habits yet. Create your first habit above!</p>
+            </div>
+        </div>
+        
+        <div th:each="habit : ${habits}" class="habit-item">
+            <div class="habit-info">
+                <div class="habit-name" th:text="${habit.name}">Exercise</div>
+                <div class="habit-desc" th:if="${habit.description}" th:text="${habit.description}">30 mins workout</div>
+                <div class="habit-stats">
+                    <div class="stat">
+                        <span class="stat-badge fire">🔥</span>
+                        <span th:text="${habit.currentStreak} + ' day streak'">0 day streak</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-badge trophy">🏆</span>
+                        <span th:text="'Best: ' + ${habit.longestStreak}">Best: 0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="habit-actions">
+                <form th:action="@{/habits/{id}/toggle(id=${habit.id})}" method="post">
+                    <button type="submit" class="btn-check" th:classappend="${completionStatus.get(habit.id) ? 'completed' : ''}">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </button>
+                </form>
+                <form th:action="@{/habits/{id}/delete(id=${habit.id})}" method="post" onsubmit="return confirm('Delete this habit?')">
+                    <button type="submit" class="btn-delete">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
